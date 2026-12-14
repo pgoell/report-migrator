@@ -1,0 +1,36 @@
+[project]
+name = "report-migrator"
+version = "0.1.0"
+description = "Migrates a Power BI report to a Databricks AI/BI dashboard, as a dbt project in an asset bundle, and checks that the numbers match."
+readme = "README.md"
+authors = [
+    { name = "pgoell", email = "pascal98kraus@gmail.com" }
+]
+requires-python = ">=3.14"
+dependencies = []
+
+[dependency-groups]
+dev = ["pytest", "ruff", "ty"]
+
+[build-system]
+requires = ["uv_build>=0.9.26,<0.10.0"]
+build-backend = "uv_build"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+target-version = "py314"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "W", "F", "I", "B", "UP", "SIM", "RUF", "C90", "PLR0912", "PLR0913", "PLR0915", "TID"]
+
+[tool.ruff.lint.mccabe]
+max-complexity = 10
+
+[tool.ruff.lint.flake8-tidy-imports]
+ban-relative-imports = "all"
+
+[tool.ty.environment]
+python-version = "3.14"

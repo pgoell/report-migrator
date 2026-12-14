@@ -1,0 +1,14 @@
+# Changes here will be overwritten by Copier; NEVER EDIT MANUALLY
+_commit: e0831d8
+_src_path: gh:pgoell/project-template
+approvers: pgoell
+author_email: pascal98kraus@gmail.com
+author_name: pgoell
+context: personal
+default_branch: master
+description: Migrates a Power BI report to a Databricks AI/BI dashboard, as a dbt
+    project in an asset bundle, and checks that the numbers match.
+package_name: report_migrator
+project_name: report-migrator
+python_version: '3.14'
+stack: python

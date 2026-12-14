@@ -1,0 +1,47 @@
+[tools]
+python    = "3.14"
+uv        = "latest"
+lefthook  = "latest"
+cocogitto = "latest"
+jq        = "latest"
+
+[tasks.install]
+description = "Install git hooks and dependencies"
+run = [
+  "lefthook install",
+  "uv sync",
+]
+
+[tasks.test]
+description = "Run tests"
+run = "uv run pytest"
+
+[tasks.lint]
+description = "Lint, format-check and type-check"
+run = [
+  "uv run ruff check",
+  "uv run ruff format --check",
+  "uv run ty check",
+]
+
+[tasks.fmt]
+description = "Auto-format"
+run = "uv run ruff format"
+
+[tasks.check-commits]
+description = "Verify commits since origin/master are conventional"
+run = '''
+if git rev-parse -q --verify origin/master >/dev/null; then
+  cog check origin/master..HEAD
+else
+  cog check
+fi
+'''
+
+[tasks."repo:apply-settings"]
+description = "Apply GitHub repo + branch-protection settings from .github/*.json, turn on Dependabot security updates"
+run = "bash scripts/apply-github-settings.sh"
+
+[tasks."repo:check-settings"]
+description = "Diff live branch protection against .github/branch-protection.json, check security settings"
+run = "bash scripts/apply-github-settings.sh --check"
