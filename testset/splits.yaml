@@ -1,6 +1,4 @@
 # Whole reports only. A test report whose run was read moves to dev; bump split_version.
-split_version.
-# One report per line, two-space indent.
 split_version: 1
 dev:
   - contoso-10k-pbix
