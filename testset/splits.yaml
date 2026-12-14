@@ -1,5 +1,5 @@
-# Whole reports only. A test report whose run was read moves to dev; bump split_version.
-split_version: 1
+# Whole reports only; reports that share a model stay in one list. Rules: README, Split.
+split_version: 2
 dev:
   - contoso-10k-pbix
   - pbi-revenue-opportunities
@@ -8,11 +8,23 @@ dev:
   - pbi-corporate-spend
   - pbi-adventure-works-dw-2020
   - fabric-ontology-sales-report
-test:
+validate:
+  - pbip-demo
+  - obvience-retail-analysis
+  - obvience-it-spend-analysis
+  - obvience-opportunity-analysis
+  - fabric-customer-profitability
+  - fabric-customer-profitability-auto
   - pbi-competitive-marketing-analysis
-  - pbi-store-sales
   - pbi-supply-chain
-  - fabric-food-sales
-  - pbi-artificial-intelligence
-  - pbi-regional-sales
+test:
   - fabric-plan-northwind-fmcg
+  - fabric-food-sales
+  - pbi-human-resources
+  - obvience-procurement-analysis
+  - obvience-sales-and-marketing
+  - obvience-supplier-quality
+  - pbi-store-sales
+  - pbi-regional-sales
+  - pbi-artificial-intelligence
+  - pbi-sales-and-returns

@@ -28,7 +28,7 @@ Some files embed third-party custom visuals (Power Apps, Mapbox, HTML Viewer, In
 
 ## Restricted
 
-Eleven entries come without a license that allows passing them on. `fetch.sh` downloads them like the rest, and they may be run locally. Nothing that reproduces them goes into this repo or into anything published: not the files, not their extracted report or model definitions, not screenshots of them. Scores and counts are fine. They are in neither list of `splits.yaml`.
+Eleven entries come without a license that allows passing them on. `fetch.sh` downloads them like the rest, and they may be run locally. Nothing that reproduces them goes into this repo or into anything published: not the files, not their extracted report or model definitions, not screenshots of them. Scores and counts are fine.
 
 - `pbi-sales-and-returns`: its Legal page says "You may copy and use this report for your internal, reference purposes" and points to separate license agreements for its AppSource visuals.
 - `pbi-human-resources`, `fabric-customer-profitability`, `fabric-customer-profitability-auto` and the six `obvience-*` entries: each report reads "obviEnce ©" and states no terms. The six come from `download.microsoft.com`, where the Power BI documentation links them; they are in no repo, so they have no commit to pin.
@@ -44,4 +44,26 @@ No file in the set exceeds 300 MB; the largest is about 65 MB.
 
 ## Split
 
-`splits.yaml` divides the 14 MIT reports into 7 to develop on and 7 held out. Read runs and failures of the `dev` reports freely. Never run or read a `test` report until the final numbers; a report whose run was read moves to `dev`, and `split_version` goes up by one. `contoso-100k-delta` is data, not a report, so it is in neither list.
+`splits.yaml` puts every report in one of three lists. `contoso-100k-delta` is data, not a report, and is in none.
+
+| List | Use | Rule |
+|---|---|---|
+| `dev` | the daily loop | read everything: runs, failures, screenshots |
+| `validate` | does a change help in general | run often and read scores and failures, but tune nothing to one of its reports |
+| `test` | the final numbers | never run and never read until the end |
+
+A `test` report whose run was read moves to `validate`, and `split_version` goes up by one.
+
+`dev` holds only MIT reports, so its screenshots can be shown. `test` holds five MIT reports for the same reason; its five restricted ones count in the scores only.
+
+The lists are balanced by what a report demands, counted from the report files:
+
+| Profile | dev | validate | test |
+|---|---|---|---|
+| small: one or two data visuals | ontology sales, adventure works dw 2020 (no data visual at all) | pbip-demo (five reports, small to modern) | northwind fmcg |
+| tabular: matrices and tables | contoso 10k | | |
+| classic: charts and cards, older report format | | retail analysis, it spend, opportunity analysis, customer profitability (both) | food sales, human resources, procurement, sales and marketing, supplier quality |
+| modern: matrix, map and slicers | adventureworks sales, revenue opportunities, corporate spend, employee hiring | competitive marketing | store sales |
+| heavy: AI visuals, custom visuals or over 100 visuals | | supply chain | regional sales, artificial intelligence, sales and returns |
+
+The profiles count visuals only. How hard a report's measures are is not in them: the model sits compressed inside each file.
