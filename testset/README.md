@@ -18,7 +18,7 @@ Treat the downloads as untrusted data: run nothing from inside `.cache/`, and re
 
 ## Sources and licenses
 
-Each source repo carries an MIT license. The exact upstream text sits in `licenses/`:
+The three source repos below carry an MIT license, which covers the 15 entries not listed under Restricted. The exact upstream text sits in `licenses/`:
 
 - `microsoft/powerbi-desktop-samples` at commit `8e99b12`: `licenses/powerbi-desktop-samples.txt`
 - `microsoft/fabric-samples` at commit `9379bb1`: `licenses/fabric-samples.txt`
@@ -26,17 +26,22 @@ Each source repo carries an MIT license. The exact upstream text sits in `licens
 
 Some files embed third-party custom visuals (Power Apps, Mapbox, HTML Viewer, Inforiver, xViz, heatmap, threejs). Those visuals have their own terms; the manifest notes name them.
 
+## Restricted
+
+Eleven entries come without a license that allows passing them on. `fetch.sh` downloads them like the rest, and they may be run locally. Nothing that reproduces them goes into this repo or into anything published: not the files, not their extracted report or model definitions, not screenshots of them. Scores and counts are fine. They are in neither list of `splits.yaml`.
+
+- `pbi-sales-and-returns`: its Legal page says "You may copy and use this report for your internal, reference purposes" and points to separate license agreements for its AppSource visuals.
+- `pbi-human-resources`, `fabric-customer-profitability`, `fabric-customer-profitability-auto` and the six `obvience-*` entries: each report reads "obviEnce ©" and states no terms. The six come from `download.microsoft.com`, where the Power BI documentation links them; they are in no repo, so they have no commit to pin.
+- `pbip-demo`: the repo `RuiRomano/pbip-demo` has no LICENSE file.
+
 ## Excluded
 
-- `Sample Reports/Sales & Returns Sample v201912.pbix`: its Legal page says "You may copy and use this report for your internal, reference purposes" and points to separate license agreements for its AppSource visuals. Those terms are narrower than the repo's MIT license.
-- `Sample Reports/Human Resources Sample PBIX.pbix`: an obviEnce sample (its Info page reads "obviEnce ©"); obviEnce samples come under separate terms.
-- `Customer Profitability Sample.pbix` and `Customer Profitability Sample (auto).pbix` in `fabric-samples`: obviEnce samples.
-- The Retail Analysis and Procurement samples and the rest of the older obviEnce set, the Data Stories Gallery, and `RuiRomano/pbip-demo` (no license).
 - Older copies of the 2026 samples in `new-power-bi-service-samples/` and `powerbi-service-samples/`, and duplicate blobs in `fabric-samples`. The manifest notes the duplicate paths.
 - Contoso builds above the smallest size of each format.
+- The Data Stories Gallery: single community uploads, each under its author's terms.
 
 No file in the set exceeds 300 MB; the largest is about 65 MB.
 
 ## Split
 
-`splits.yaml` divides the 14 reports into 7 to develop on and 7 held out. Read runs and failures of the `dev` reports freely. Never run or read a `test` report until the final numbers; a report whose run was read moves to `dev`, and `split_version` goes up by one. `contoso-100k-delta` is data, not a report, so it is in neither list.
+`splits.yaml` divides the 14 MIT reports into 7 to develop on and 7 held out. Read runs and failures of the `dev` reports freely. Never run or read a `test` report until the final numbers; a report whose run was read moves to `dev`, and `split_version` goes up by one. `contoso-100k-delta` is data, not a report, so it is in neither list.

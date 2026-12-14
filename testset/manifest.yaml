@@ -212,3 +212,158 @@ entries:
     visuals: null
     model: false
     notes: "Delta tables for Unity Catalog: currencyexchange, customer, date, orderrows, orders, product, sales, store. No 10k Delta or Parquet build exists; this is the smallest, at about 100,000 orders, so row counts do not match contoso-10k-pbix (same schema). csv-10k.7z is the only 10k flat format. parquet-100k.7z is the Parquet alternative."
+  # Restricted: fetched and run locally only. See README, Restricted.
+  - id: pbi-sales-and-returns
+    source: https://github.com/microsoft/powerbi-desktop-samples
+    ref: 8e99b1233173025a9ddcb5d8e5edfc119f2dfbb1
+    path: "Sample Reports/Sales & Returns Sample v201912.pbix"
+    url: https://raw.githubusercontent.com/microsoft/powerbi-desktop-samples/8e99b1233173025a9ddcb5d8e5edfc119f2dfbb1/Sample%20Reports/Sales%20%26%20Returns%20Sample%20v201912.pbix
+    file: pbi-sales-and-returns.pbix
+    size: 6530381
+    sha256: c0a51fbae6c9e3c3cf0ff0564cc3408dad614449b5b27ec3e47fbaea4ba7f04b
+    license: "restricted; its Legal page allows copying and use for internal, reference purposes; its AppSource visuals have their own agreements"
+    report_format: legacy
+    pages: 18
+    visuals: 166
+    model: true
+    notes: "The largest report of the set. Custom visuals, among them Power Apps."
+  - id: pbi-human-resources
+    source: https://github.com/microsoft/powerbi-desktop-samples
+    ref: 8e99b1233173025a9ddcb5d8e5edfc119f2dfbb1
+    path: "Sample Reports/Human Resources Sample PBIX.pbix"
+    url: https://raw.githubusercontent.com/microsoft/powerbi-desktop-samples/8e99b1233173025a9ddcb5d8e5edfc119f2dfbb1/Sample%20Reports/Human%20Resources%20Sample%20PBIX.pbix
+    file: pbi-human-resources.pbix
+    size: 8700848
+    sha256: f2de1fa89ef6170ac8942cd3caaed90fb412054f8037f75d6a4e8cf9eac7685d
+    license: "none stated; the report reads obviEnce (c), terms unknown"
+    report_format: legacy
+    pages: 5
+    visuals: 36
+    model: true
+    notes: "Combo charts."
+  - id: fabric-customer-profitability
+    source: https://github.com/microsoft/fabric-samples
+    ref: 9379bb140202eb4d256f44e2625c80b24c939131
+    path: "docs-samples/data-science/datasets/Customer Profitability Sample.pbix"
+    url: https://raw.githubusercontent.com/microsoft/fabric-samples/9379bb140202eb4d256f44e2625c80b24c939131/docs-samples/data-science/datasets/Customer%20Profitability%20Sample.pbix
+    file: fabric-customer-profitability.pbix
+    size: 528802
+    sha256: 98e3a18f95c057439dac70064ce638648cb315c15d224317f920e45f19a29911
+    license: "none stated; the report reads obviEnce (c), terms unknown"
+    report_format: legacy
+    pages: 4
+    visuals: 31
+    model: true
+    notes: "Combo charts."
+  - id: fabric-customer-profitability-auto
+    source: https://github.com/microsoft/fabric-samples
+    ref: 9379bb140202eb4d256f44e2625c80b24c939131
+    path: "docs-samples/data-science/datasets/Customer Profitability Sample (auto).pbix"
+    url: https://raw.githubusercontent.com/microsoft/fabric-samples/9379bb140202eb4d256f44e2625c80b24c939131/docs-samples/data-science/datasets/Customer%20Profitability%20Sample%20(auto).pbix
+    file: fabric-customer-profitability-auto.pbix
+    size: 1971104
+    sha256: 65e2717e02feb241a2fe546be37ae17908b94d795b0688b9f1f8c7f1c1e149b4
+    license: "none stated; the report reads obviEnce (c), terms unknown"
+    report_format: legacy
+    pages: 4
+    visuals: 31
+    model: true
+    notes: "Same report as fabric-customer-profitability with another model."
+  - id: obvience-retail-analysis
+    source: https://download.microsoft.com
+    ref: none
+    path: "Retail Analysis Sample PBIX.pbix"
+    url: https://download.microsoft.com/download/9/6/D/96DDC2FF-2568-491D-AAFA-AFDD6F763AE3/Retail%20Analysis%20Sample%20PBIX.pbix
+    file: obvience-retail-analysis.pbix
+    size: 13620450
+    sha256: 0d1b2ed30ab49896028d5353268fbe58915b7a2dd4094b1ca6c3c8be1605a133
+    license: "none stated; the report reads obviEnce (c), terms unknown"
+    report_format: legacy
+    pages: 4
+    visuals: 24
+    model: true
+    notes: ""
+  - id: obvience-procurement-analysis
+    source: https://download.microsoft.com
+    ref: none
+    path: "Procurement Analysis Sample PBIX.pbix"
+    url: https://download.microsoft.com/download/D/5/3/D5390069-F723-413B-8D27-5888500516EB/Procurement%20Analysis%20Sample%20PBIX.pbix
+    file: obvience-procurement-analysis.pbix
+    size: 15096567
+    sha256: 4bf697f2c8f38fd50c058d460fe6965087b40f68a6b4f2e63230abe41aca145f
+    license: "none stated; the report reads obviEnce (c), terms unknown"
+    report_format: legacy
+    pages: 3
+    visuals: 15
+    model: true
+    notes: "Combo chart."
+  - id: obvience-it-spend-analysis
+    source: https://download.microsoft.com
+    ref: none
+    path: "IT Spend Analysis Sample PBIX.pbix"
+    url: https://download.microsoft.com/download/E/9/8/E98CEB6D-CEBB-41CF-BA2B-1A1D61B27D87/IT%20Spend%20Analysis%20Sample%20PBIX.pbix
+    file: obvience-it-spend-analysis.pbix
+    size: 1539841
+    sha256: 54ccda5ad4c5590a3aecd5aa3d75b9631c9ce3cafa14cf3fdc5c29a7a9edc093
+    license: "none stated; the report reads obviEnce (c), terms unknown"
+    report_format: legacy
+    pages: 4
+    visuals: 34
+    model: true
+    notes: ""
+  - id: obvience-opportunity-analysis
+    source: https://download.microsoft.com
+    ref: none
+    path: "Opportunity Analysis Sample PBIX.pbix"
+    url: https://download.microsoft.com/download/9/1/5/915ABCFA-7125-4D85-A7BD-05645BD95BD8/Opportunity%20Analysis%20Sample%20PBIX.pbix
+    file: obvience-opportunity-analysis.pbix
+    size: 936467
+    sha256: 9654deff13eb4331beb1560ab50d8e038f511851402c62e36ab37348f531f569
+    license: "none stated; the report reads obviEnce (c), terms unknown"
+    report_format: legacy
+    pages: 5
+    visuals: 31
+    model: true
+    notes: "100% stacked column chart."
+  - id: obvience-sales-and-marketing
+    source: https://download.microsoft.com
+    ref: none
+    path: "Sales and Marketing Sample PBIX.pbix"
+    url: https://download.microsoft.com/download/9/7/6/9767913A-29DB-40CF-8944-9AC2BC940C53/Sales%20and%20Marketing%20Sample%20PBIX.pbix
+    file: obvience-sales-and-marketing.pbix
+    size: 8829184
+    sha256: b1f2f7e485383221cd4af34798f167b3f0f9ff82bb96472cc73c9915a3f6f4e9
+    license: "none stated; the report reads obviEnce (c), terms unknown"
+    report_format: legacy
+    pages: 5
+    visuals: 30
+    model: true
+    notes: ""
+  - id: obvience-supplier-quality
+    source: https://download.microsoft.com
+    ref: none
+    path: "Supplier-Quality-Analysis-Sample-PBIX.pbix"
+    url: https://download.microsoft.com/download/8/C/6/8C661638-C102-4C04-992E-9EA56A5D319B/Supplier-Quality-Analysis-Sample-PBIX.pbix
+    file: obvience-supplier-quality.pbix
+    size: 937067
+    sha256: 510c20024ca250153b186ad95eb004969beb7230fae83c9e4e656fd072150f38
+    license: "none stated; the report reads obviEnce (c), terms unknown"
+    report_format: legacy
+    pages: 5
+    visuals: 26
+    model: true
+    notes: ""
+  - id: pbip-demo
+    source: https://github.com/RuiRomano/pbip-demo
+    ref: 84351709a1d238ff0e1c4e961d584e8e5781c8fa
+    path: "."
+    url: https://codeload.github.com/RuiRomano/pbip-demo/tar.gz/84351709a1d238ff0e1c4e961d584e8e5781c8fa
+    file: pbip-demo.tar.gz
+    size: 2563275
+    sha256: 4806cf04117ae0c6d3f6a62f1dc14d511f9c4a62240d5b0d93187bcc8ae6ad49
+    license: "none; the repo has no LICENSE file"
+    report_format: pbir
+    pages: 7
+    visuals: 49
+    model: true
+    notes: "Five reports and three semantic models, already in project format. GitHub builds the archive on request, so its sha256 can change without the content changing."
