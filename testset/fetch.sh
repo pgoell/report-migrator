@@ -18,7 +18,12 @@ while IFS=$'\t' read -r file url want; do
   fi
   echo "get   $file"
   tmp="$dest.part"
-  curl -fsSL --retry 3 -o "$tmp" "$url"
+  if ! curl -fsSL --retry 3 -o "$tmp" "$url"; then
+    echo "FAIL  $file: download failed" >&2
+    rm -f "$tmp"
+    fail=1
+    continue
+  fi
   got="$(sha "$tmp")"
   if [[ "$got" != "$want" ]]; then
     echo "FAIL  $file: sha256 mismatch" >&2
@@ -31,14 +36,16 @@ while IFS=$'\t' read -r file url want; do
   mv "$tmp" "$dest"
   echo "ok    $file"
 done < <(awk '
-  /^  - id: / { file = ""; url = ""; sum = "" }
+  function row() { if (file != "") print file "\t" url "\t" sum }
+  /^  - id: / { row(); file = ""; url = ""; sum = "" }
   /^    file: / { file = $2 }
   /^    url: / { url = $2 }
-  /^    sha256: / { sum = $2; print file "\t" url "\t" sum }
+  /^    sha256: / { sum = $2 }
+  END { row() }
 ' "$manifest")
 
 if [[ $fail -ne 0 ]]; then
-  echo "One or more downloads failed the sha256 check." >&2
+  echo "One or more files failed to download or did not match their sha256." >&2
   exit 1
 fi
 echo "All files in $cache match the manifest."

@@ -10,7 +10,7 @@ The files are not in git. `manifest.yaml` lists each one with its source repo, p
 mise run testset:fetch
 ```
 
-This downloads every entry into `testset/.cache/` (gitignored) and checks its sha256. It stops with an error on any mismatch. Rerun it at any time; files that already match are skipped.
+This downloads every entry into `testset/.cache/` (gitignored) and checks its sha256. A file that fails to download or does not match is reported and left out; the script goes on with the rest and exits with an error at the end. Rerun it at any time; files that already match are skipped.
 
 The two Contoso entries are `.7z` archives. Extract them with 7-Zip or `py7zr`. The Delta tables in `contoso-100k-delta` are meant for Unity Catalog.
 
