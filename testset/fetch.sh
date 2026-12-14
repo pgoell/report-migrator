@@ -31,7 +31,7 @@ while IFS=$'\t' read -r file url want; do
   fi
   rm -f "$dest"
   echo "get   $file"
-  tmp="$dest.part"
+  tmp="$(mktemp "$dest.XXXXXX")"
   if ! curl -fsSL --retry 3 -o "$tmp" "$url"; then
     echo "FAIL  $file: download failed" >&2
     rm -f "$tmp"
