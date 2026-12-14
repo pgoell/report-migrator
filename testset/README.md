@@ -1,6 +1,6 @@
 # Test set
 
-Public Power BI files for the migration eval. Each one goes through the migrator, and the AI/BI dashboard that comes out gets scored.
+Public Power BI files for the migration eval. Each report goes through the migrator, and the AI/BI dashboard that comes out gets scored.
 
 The files are not in git. `manifest.yaml` lists each one with its source repo, pinned commit or release tag, download URL, size, sha256, license, page and visual counts, and the features it exercises.
 
@@ -44,7 +44,7 @@ No file in the set exceeds 300 MB; the largest is about 65 MB.
 
 ## Split
 
-`splits.yaml` puts every report in one of three lists. `contoso-100k-delta` is data, not a report, and is in none.
+`splits.yaml` puts every report in one of three lists. Entries that are one report or share models stay in one list: the two `fabric-customer-profitability` entries, and the five reports inside `pbip-demo`. `contoso-100k-delta` is data, not a report, and is in none.
 
 | List | Use | Rule |
 |---|---|---|
@@ -64,6 +64,6 @@ The lists are balanced by what a report demands, counted from the report files:
 | tabular: matrices and tables | contoso 10k | | |
 | classic: charts and cards, older report format | | retail analysis, it spend, opportunity analysis, customer profitability (both) | food sales, human resources, procurement, sales and marketing, supplier quality |
 | modern: matrix, map and slicers | adventureworks sales, revenue opportunities, corporate spend, employee hiring | competitive marketing | store sales |
-| heavy: AI visuals, custom visuals or over 100 visuals | | supply chain | regional sales, artificial intelligence, sales and returns |
+| heavy: AI visuals, several custom visuals or over 100 visuals | | supply chain | regional sales, artificial intelligence, sales and returns |
 
 The profiles count visuals only. How hard a report's measures are is not in them: the model sits compressed inside each file.

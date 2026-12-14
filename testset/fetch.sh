@@ -9,6 +9,19 @@ mkdir -p "$cache"
 
 sha() { sha256sum "$1" | cut -d' ' -f1; }
 
+rows="$(awk '
+  function row() { if (file != "") print file "\t" url "\t" sum }
+  /^  - id: / { row(); file = ""; url = ""; sum = "" }
+  /^    file: / { file = $2 }
+  /^    url: / { url = $2 }
+  /^    sha256: / { sum = $2 }
+  END { row() }
+' "$manifest")"
+if [[ -z "$rows" ]]; then
+  echo "No entries found in $manifest." >&2
+  exit 1
+fi
+
 fail=0
 while IFS=$'\t' read -r file url want; do
   dest="$cache/$file"
@@ -16,6 +29,7 @@ while IFS=$'\t' read -r file url want; do
     echo "ok    $file (cached)"
     continue
   fi
+  rm -f "$dest"
   echo "get   $file"
   tmp="$dest.part"
   if ! curl -fsSL --retry 3 -o "$tmp" "$url"; then
@@ -35,14 +49,7 @@ while IFS=$'\t' read -r file url want; do
   fi
   mv "$tmp" "$dest"
   echo "ok    $file"
-done < <(awk '
-  function row() { if (file != "") print file "\t" url "\t" sum }
-  /^  - id: / { row(); file = ""; url = ""; sum = "" }
-  /^    file: / { file = $2 }
-  /^    url: / { url = $2 }
-  /^    sha256: / { sum = $2 }
-  END { row() }
-' "$manifest")
+done <<<"$rows"
 
 if [[ $fail -ne 0 ]]; then
   echo "One or more files failed to download or did not match their sha256." >&2

@@ -1,4 +1,4 @@
-# Whole reports only; reports that share a model stay in one list. Rules: README, Split.
+# Whole reports only. Rules: README, Split.
 split_version: 2
 dev:
   - contoso-10k-pbix
