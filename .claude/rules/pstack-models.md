@@ -1,9 +1,6 @@
-# pstack model configuration for this repo. It replaces the machine-wide rule in `~/.claude/rules/pstack-models.md` while you work here.
-# One line per role. Delete a line to fall back to the skill default.
-# `inherit-parent` or `auto` as a value: the role runs on the parent chat model (omit Task `model` and spawn `generalPurpose`). Alias entries in a panel list still count toward its fan-out.
+# pstack models for this repo; overrides ~/.claude/rules/pstack-models.md.
 # defaults: 3
-# budget: medium (high)
-# Set by hand, off the budget: the four builder roles run on opus medium, and opus as a reviewer or judge runs on high.
+# budget: medium (high), except builders on opus medium and opus reviewers on high
 feature, refactoring: opus medium
 bug-fix: opus medium
 perf-issue: opus medium

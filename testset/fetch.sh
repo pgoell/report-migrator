@@ -1,6 +1,5 @@
 #!/usr/bin/env bash
-# Download every entry in manifest.yaml into .cache/ and check its sha256.
-# Safe to rerun: files already present with the right hash are skipped.
+# Download every manifest entry into .cache/ and check its sha256. Safe to rerun.
 set -euo pipefail
 
 here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -11,7 +10,6 @@ mkdir -p "$cache"
 sha() { sha256sum "$1" | cut -d' ' -f1; }
 
 fail=0
-# Pull file, url and sha256 for each entry, one tab-separated line per entry.
 while IFS=$'\t' read -r file url want; do
   dest="$cache/$file"
   if [[ -f "$dest" && "$(sha "$dest")" == "$want" ]]; then

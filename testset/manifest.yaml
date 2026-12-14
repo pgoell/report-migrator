@@ -1,9 +1,6 @@
-# Test set for the Power BI to AI/BI migration eval.
-# Binaries stay out of git; testset/fetch.sh downloads each entry into testset/.cache/ and checks sha256.
-# Format is kept flat (one scalar per line) so fetch.sh can read it without a YAML parser.
-# pages/visuals: counted from Report/Layout (legacy) or Report/definition (PBIR); visuals counts every visual container, shapes and textboxes included.
-# model: true when the .pbix has a DataModel part. Model content (DAX, calc groups, what-if tables) was not scanned.
-# Contoso ref is a release tag (published 2025-09-21, tag commit ac1fc8d33c82954a9f7598db82826671d1a602e9); release assets can be replaced under a tag, sha256 is the guard.
+# Public test set. fetch.sh reads this without a YAML parser: keep one scalar per line.
+# visuals counts every visual container, shapes and textboxes included.
+# Contoso ref is a release tag, whose assets can be replaced; sha256 is the guard.
 entries:
   - id: pbi-adventureworks-sales
     source: https://github.com/microsoft/powerbi-desktop-samples

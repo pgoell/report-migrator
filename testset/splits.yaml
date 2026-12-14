@@ -1,5 +1,5 @@
-# Dev and test split of the test set reports. Whole reports only.
-# Reading a run of a test report moves that report to dev and bumps split_version.
+# Whole reports only. A test report whose run was read moves to dev; bump split_version.
+split_version.
 # One report per line, two-space indent.
 split_version: 1
 dev:
