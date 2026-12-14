@@ -28,6 +28,10 @@ run = [
 description = "Auto-format"
 run = "uv run ruff format"
 
+[tasks."testset:fetch"]
+description = "Download the public test reports into testset/.cache/ and check each sha256"
+run = "bash testset/fetch.sh"
+
 [tasks.check-commits]
 description = "Verify commits since origin/master are conventional"
 run = '''

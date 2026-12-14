@@ -1,0 +1,20 @@
+# Dev and test split of the test set reports. Whole reports only.
+# Reading a run of a test report moves that report to dev and bumps split_version.
+# One report per line, two-space indent.
+split_version: 1
+dev:
+  - contoso-10k-pbix
+  - pbi-revenue-opportunities
+  - pbi-adventureworks-sales
+  - pbi-employee-hiring-history
+  - pbi-corporate-spend
+  - pbi-adventure-works-dw-2020
+  - fabric-ontology-sales-report
+test:
+  - pbi-competitive-marketing-analysis
+  - pbi-store-sales
+  - pbi-supply-chain
+  - fabric-food-sales
+  - pbi-artificial-intelligence
+  - pbi-regional-sales
+  - fabric-plan-northwind-fmcg

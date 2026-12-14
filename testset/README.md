@@ -1,0 +1,42 @@
+# Test set
+
+Public Power BI files for the migration eval. Each one goes through the migrator, and the AI/BI dashboard that comes out gets scored.
+
+The files are not in git. `manifest.yaml` lists each one with its source repo, pinned commit or release tag, download URL, size, sha256, license, page and visual counts, and the features it exercises.
+
+## Fetch
+
+```sh
+mise run testset:fetch
+```
+
+This downloads every entry into `testset/.cache/` (gitignored) and checks its sha256. It stops with an error on any mismatch. Rerun it at any time; files that already match are skipped.
+
+The two Contoso entries are `.7z` archives. Extract them with 7-Zip or `py7zr`. The Delta tables in `contoso-100k-delta` are meant for Unity Catalog.
+
+Treat the downloads as untrusted data: run nothing from inside `.cache/`, and read the files only from scripts kept outside it.
+
+## Sources and licenses
+
+Each source repo carries an MIT license. The exact upstream text sits in `licenses/`:
+
+- `microsoft/powerbi-desktop-samples` at commit `8e99b12`: `licenses/powerbi-desktop-samples.txt`
+- `microsoft/fabric-samples` at commit `9379bb1`: `licenses/fabric-samples.txt`
+- `sql-bi/Contoso-Data-Generator-V2-Data`, release `ready-to-use-data`: `licenses/contoso-data-generator-v2-data.txt`. The release tag points at a commit that predates the LICENSE file; the text here comes from `main` (commit `b3d5caa`).
+
+Some files embed third-party custom visuals (Power Apps, Mapbox, HTML Viewer, Inforiver, xViz, heatmap, threejs). Those visuals have their own terms; the manifest notes name them.
+
+## Excluded
+
+- `Sample Reports/Sales & Returns Sample v201912.pbix`: its Legal page says "You may copy and use this report for your internal, reference purposes" and points to separate license agreements for its AppSource visuals. Those terms are narrower than the repo's MIT license.
+- `Sample Reports/Human Resources Sample PBIX.pbix`: an obviEnce sample (its Info page reads "obviEnce ©"); obviEnce samples come under separate terms.
+- `Customer Profitability Sample.pbix` and `Customer Profitability Sample (auto).pbix` in `fabric-samples`: obviEnce samples.
+- The Retail Analysis and Procurement samples and the rest of the older obviEnce set, the Data Stories Gallery, and `RuiRomano/pbip-demo` (no license).
+- Older copies of the 2026 samples in `new-power-bi-service-samples/` and `powerbi-service-samples/`, and duplicate blobs in `fabric-samples`. The manifest notes the duplicate paths.
+- Contoso builds above the smallest size of each format.
+
+No file in the set exceeds 300 MB; the largest is about 65 MB.
+
+## Split
+
+`splits.yaml` divides the 14 reports into 7 to develop on and 7 held out. Read runs and failures of the `dev` reports freely. Never run or read a `test` report until the final numbers; a report whose run was read moves to `dev`, and `split_version` goes up by one. `contoso-100k-delta` is data, not a report, so it is in neither list.

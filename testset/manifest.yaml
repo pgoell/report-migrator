@@ -1,0 +1,217 @@
+# Test set for the Power BI to AI/BI migration eval.
+# Binaries stay out of git; testset/fetch.sh downloads each entry into testset/.cache/ and checks sha256.
+# Format is kept flat (one scalar per line) so fetch.sh can read it without a YAML parser.
+# pages/visuals: counted from Report/Layout (legacy) or Report/definition (PBIR); visuals counts every visual container, shapes and textboxes included.
+# model: true when the .pbix has a DataModel part. Model content (DAX, calc groups, what-if tables) was not scanned.
+# Contoso ref is a release tag (published 2025-09-21, tag commit ac1fc8d33c82954a9f7598db82826671d1a602e9); release assets can be replaced under a tag, sha256 is the guard.
+entries:
+  - id: pbi-adventureworks-sales
+    source: https://github.com/microsoft/powerbi-desktop-samples
+    ref: 8e99b1233173025a9ddcb5d8e5edfc119f2dfbb1
+    path: "2026 Power BI Samples Revamp/AdventureWorks Sales.pbix"
+    url: https://raw.githubusercontent.com/microsoft/powerbi-desktop-samples/8e99b1233173025a9ddcb5d8e5edfc119f2dfbb1/2026%20Power%20BI%20Samples%20Revamp/AdventureWorks%20Sales.pbix
+    file: pbi-adventureworks-sales.pbix
+    size: 8390782
+    sha256: 76c89b64cd1c5a9514b43cc5ea356efc82f8e92f9a96b49f6679d9ccd57fc4f5
+    license: "MIT (testset/licenses/powerbi-desktop-samples.txt)"
+    report_format: pbir
+    pages: 1
+    visuals: 17
+    model: true
+    notes: "Single overview page. Azure map, matrix, funnel, donut, new card and new slicer visuals."
+  - id: pbi-artificial-intelligence
+    source: https://github.com/microsoft/powerbi-desktop-samples
+    ref: 8e99b1233173025a9ddcb5d8e5edfc119f2dfbb1
+    path: "2026 Power BI Samples Revamp/Artificial Intelligence Sample.pbix"
+    url: https://raw.githubusercontent.com/microsoft/powerbi-desktop-samples/8e99b1233173025a9ddcb5d8e5edfc119f2dfbb1/2026%20Power%20BI%20Samples%20Revamp/Artificial%20Intelligence%20Sample.pbix
+    file: pbi-artificial-intelligence.pbix
+    size: 1120296
+    sha256: 170a12914593b42b3b2e7b1d2e05d6f923d30958edf23e46b93874206bfc7f8d
+    license: "MIT (testset/licenses/powerbi-desktop-samples.txt)"
+    report_format: pbir
+    pages: 3
+    visuals: 40
+    model: true
+    notes: "AI visuals: key influencers, decomposition tree, anomaly detection on line chart. Page navigator, grouped visuals."
+  - id: pbi-competitive-marketing-analysis
+    source: https://github.com/microsoft/powerbi-desktop-samples
+    ref: 8e99b1233173025a9ddcb5d8e5edfc119f2dfbb1
+    path: "2026 Power BI Samples Revamp/Competitive Marketing Analysis.pbix"
+    url: https://raw.githubusercontent.com/microsoft/powerbi-desktop-samples/8e99b1233173025a9ddcb5d8e5edfc119f2dfbb1/2026%20Power%20BI%20Samples%20Revamp/Competitive%20Marketing%20Analysis.pbix
+    file: pbi-competitive-marketing-analysis.pbix
+    size: 6612086
+    sha256: 00157525c8c82138fbd8202f967c58b8e800da1fa4ae2c47eaed3f538c653393
+    license: "MIT (testset/licenses/powerbi-desktop-samples.txt)"
+    report_format: legacy
+    pages: 5
+    visuals: 26
+    model: true
+    notes: "Hidden detail page and hidden tooltip page, action buttons, azure map, shape map, gauge, treemap. One drillthrough and one fieldParameter reference in report JSON."
+  - id: pbi-corporate-spend
+    source: https://github.com/microsoft/powerbi-desktop-samples
+    ref: 8e99b1233173025a9ddcb5d8e5edfc119f2dfbb1
+    path: "2026 Power BI Samples Revamp/Corporate Spend.pbix"
+    url: https://raw.githubusercontent.com/microsoft/powerbi-desktop-samples/8e99b1233173025a9ddcb5d8e5edfc119f2dfbb1/2026%20Power%20BI%20Samples%20Revamp/Corporate%20Spend.pbix
+    file: pbi-corporate-spend.pbix
+    size: 716704
+    sha256: 2e56785790d20bc4596d2aec8ede7128093b4affaaf2204198b382c9192f6ca6
+    license: "MIT (testset/licenses/powerbi-desktop-samples.txt)"
+    report_format: pbir
+    pages: 3
+    visuals: 20
+    model: true
+    notes: "Hidden tooltip page, decomposition tree, azure map, stacked area. fieldParameter references in report JSON (field parameters likely). Ships TMDL scripts and DAX queries."
+  - id: pbi-employee-hiring-history
+    source: https://github.com/microsoft/powerbi-desktop-samples
+    ref: 8e99b1233173025a9ddcb5d8e5edfc119f2dfbb1
+    path: "2026 Power BI Samples Revamp/Employee Hiring and History.pbix"
+    url: https://raw.githubusercontent.com/microsoft/powerbi-desktop-samples/8e99b1233173025a9ddcb5d8e5edfc119f2dfbb1/2026%20Power%20BI%20Samples%20Revamp/Employee%20Hiring%20and%20History.pbix
+    file: pbi-employee-hiring-history.pbix
+    size: 8483276
+    sha256: 0763c8390a712ff37288eb1ad594ecb926f317c0bc9e0cce1132f8dc7037a9d9
+    license: "MIT (testset/licenses/powerbi-desktop-samples.txt)"
+    report_format: legacy
+    pages: 4
+    visuals: 16
+    model: true
+    notes: "Hidden tooltip page, combo charts, 100% stacked column, matrices. Ships TMDL scripts."
+  - id: pbi-regional-sales
+    source: https://github.com/microsoft/powerbi-desktop-samples
+    ref: 8e99b1233173025a9ddcb5d8e5edfc119f2dfbb1
+    path: "2026 Power BI Samples Revamp/Regional Sales Sample.pbix"
+    url: https://raw.githubusercontent.com/microsoft/powerbi-desktop-samples/8e99b1233173025a9ddcb5d8e5edfc119f2dfbb1/2026%20Power%20BI%20Samples%20Revamp/Regional%20Sales%20Sample.pbix
+    file: pbi-regional-sales.pbix
+    size: 1018743
+    sha256: 050e6b8549c222489ef51ec6c7647609b9401d42da0daf793f91603dd2d8f3da
+    license: "MIT (testset/licenses/powerbi-desktop-samples.txt)"
+    report_format: legacy
+    pages: 9
+    visuals: 147
+    model: true
+    notes: "Hardest layout in the set. 8 hidden pages reached by page navigator and 2 bookmarks with bookmark navigator, key influencers, decomposition tree, smart narrative, ribbon and scatter charts, shape map, embedded Power Automate custom visual."
+  - id: pbi-revenue-opportunities
+    source: https://github.com/microsoft/powerbi-desktop-samples
+    ref: 8e99b1233173025a9ddcb5d8e5edfc119f2dfbb1
+    path: "2026 Power BI Samples Revamp/Revenue Opportunities.pbix"
+    url: https://raw.githubusercontent.com/microsoft/powerbi-desktop-samples/8e99b1233173025a9ddcb5d8e5edfc119f2dfbb1/2026%20Power%20BI%20Samples%20Revamp/Revenue%20Opportunities.pbix
+    file: pbi-revenue-opportunities.pbix
+    size: 245930
+    sha256: 3c95c4fb5a261e9d13a7152a2e14b18ea9e9efac0105dbd9ed46ba0137489c27
+    license: "MIT (testset/licenses/powerbi-desktop-samples.txt)"
+    report_format: pbir
+    pages: 3
+    visuals: 12
+    model: true
+    notes: "Drillthrough page (pageBinding type Drillthrough), hidden tooltip page, action buttons, treemap, shape map, personalize-visual settings."
+  - id: pbi-store-sales
+    source: https://github.com/microsoft/powerbi-desktop-samples
+    ref: 8e99b1233173025a9ddcb5d8e5edfc119f2dfbb1
+    path: "2026 Power BI Samples Revamp/Store Sales.pbix"
+    url: https://raw.githubusercontent.com/microsoft/powerbi-desktop-samples/8e99b1233173025a9ddcb5d8e5edfc119f2dfbb1/2026%20Power%20BI%20Samples%20Revamp/Store%20Sales.pbix
+    file: pbi-store-sales.pbix
+    size: 9701642
+    sha256: 160b5b48b74ee1b5ea7259b6c8f0f1e2ec011e94c7b743742a14e6cad1153e6f
+    license: "MIT (testset/licenses/powerbi-desktop-samples.txt)"
+    report_format: pbir
+    pages: 3
+    visuals: 14
+    model: true
+    notes: "Drillthrough page (New Stores), waterfall, gauge, scatter, two azure maps."
+  - id: pbi-supply-chain
+    source: https://github.com/microsoft/powerbi-desktop-samples
+    ref: 8e99b1233173025a9ddcb5d8e5edfc119f2dfbb1
+    path: "Sample Reports/Supply Chain Sample.pbix"
+    url: https://raw.githubusercontent.com/microsoft/powerbi-desktop-samples/8e99b1233173025a9ddcb5d8e5edfc119f2dfbb1/Sample%20Reports/Supply%20Chain%20Sample.pbix
+    file: pbi-supply-chain.pbix
+    size: 1177398
+    sha256: dd55cac1348f80d546bfd71686f497917ae6eae4e4f7afd343061daf526a4d57
+    license: "MIT (testset/licenses/powerbi-desktop-samples.txt)"
+    report_format: legacy
+    pages: 4
+    visuals: 23
+    model: true
+    notes: "4 bookmarks, action buttons, Q&A visual, key influencers, decomposition tree, ArcGIS map. Embeds custom visuals: Power Apps, HTML Viewer (Hitachi Solutions), Mapbox, R correlation plot; these carry their own terms."
+  - id: pbi-adventure-works-dw-2020
+    source: https://github.com/microsoft/powerbi-desktop-samples
+    ref: 8e99b1233173025a9ddcb5d8e5edfc119f2dfbb1
+    path: "DAX/Adventure Works DW 2020.pbix"
+    url: https://raw.githubusercontent.com/microsoft/powerbi-desktop-samples/8e99b1233173025a9ddcb5d8e5edfc119f2dfbb1/DAX/Adventure%20Works%20DW%202020.pbix
+    file: pbi-adventure-works-dw-2020.pbix
+    size: 8092429
+    sha256: ff8ebed07919addca2cd9f2a7390e4c5b65f2bd92a3ca4b022b5fc5c89d0ab7d
+    license: "MIT (testset/licenses/powerbi-desktop-samples.txt)"
+    report_format: legacy
+    pages: 1
+    visuals: 2
+    model: true
+    notes: "Model-first sample: one intro page (image, textbox). Nine tables, three Date to Sales relationships (one active), bidirectional bridge table, no DAX measures per upstream readme. Good for model and relationship translation."
+  - id: fabric-food-sales
+    source: https://github.com/microsoft/fabric-samples
+    ref: 9379bb140202eb4d256f44e2625c80b24c939131
+    path: "docs-samples/cicd/FoodSales.pbix"
+    url: https://raw.githubusercontent.com/microsoft/fabric-samples/9379bb140202eb4d256f44e2625c80b24c939131/docs-samples/cicd/FoodSales.pbix
+    file: fabric-food-sales.pbix
+    size: 3209180
+    sha256: 706e14ff2f8ed7cbd02d5aff11f633f33bf299a71b7054e7e6db90e47f6cd56e
+    license: "MIT (testset/licenses/fabric-samples.txt)"
+    report_format: legacy
+    pages: 2
+    visuals: 21
+    model: true
+    notes: "Classic card, map, funnel, matrix, stacked area. Embeds custom visuals heatmap and threejs. Same blob also at docs-samples/developer/FoodSales.pbix."
+  - id: fabric-ontology-sales-report
+    source: https://github.com/microsoft/fabric-samples
+    ref: 9379bb140202eb4d256f44e2625c80b24c939131
+    path: "docs-samples/iq/ontology/new-experience/SalesReport.pbix"
+    url: https://raw.githubusercontent.com/microsoft/fabric-samples/9379bb140202eb4d256f44e2625c80b24c939131/docs-samples/iq/ontology/new-experience/SalesReport.pbix
+    file: fabric-ontology-sales-report.pbix
+    size: 141837
+    sha256: 5caf985dba94d5736d566b6e2110b9e10902ab03b5dd000cd73efba0333cb438
+    license: "MIT (testset/licenses/fabric-samples.txt)"
+    report_format: pbir
+    pages: 1
+    visuals: 2
+    model: true
+    notes: "Tiny: one page, two tables. Smoke test."
+  - id: fabric-plan-northwind-fmcg
+    source: https://github.com/microsoft/fabric-samples
+    ref: 9379bb140202eb4d256f44e2625c80b24c939131
+    path: "docs-samples/iq/plan/Northwind_FMCG.pbix"
+    url: https://raw.githubusercontent.com/microsoft/fabric-samples/9379bb140202eb4d256f44e2625c80b24c939131/docs-samples/iq/plan/Northwind_FMCG.pbix
+    file: fabric-plan-northwind-fmcg.pbix
+    size: 9302099
+    sha256: 01ce29bb216df26bd4486d989b508c0cf70790abe9b6c99ceb9c5c6730e53503
+    license: "MIT (testset/licenses/fabric-samples.txt)"
+    report_format: legacy
+    pages: 1
+    visuals: 1
+    model: true
+    notes: "One TopN matrix page. Embeds xViz Advanced Trellis custom visual (commercial, license key). Same blob also at docs-samples/iq/plan/planning-tutorial-dataset.pbix."
+  - id: contoso-10k-pbix
+    source: https://github.com/sql-bi/Contoso-Data-Generator-V2-Data
+    ref: ready-to-use-data
+    path: "pbix-10k.7z"
+    url: https://github.com/sql-bi/Contoso-Data-Generator-V2-Data/releases/download/ready-to-use-data/pbix-10k.7z
+    file: contoso-10k-pbix.7z
+    size: 744343
+    sha256: a26d797b3b2b0ac1ece6a84c9b0209c9648f49b7656038e979ea2c09817ebf27
+    license: "MIT (testset/licenses/contoso-data-generator-v2-data.txt)"
+    report_format: legacy (inside archive)
+    pages: 3
+    visuals: 7
+    model: true
+    notes: "7z archive holding one file, Contoso 10k.pbix (759759 bytes, sha256 dc30dfd1d15f3a03d8b4df48b07cd0eb565888ac486ec8ecca6d4c1d9027c301). Legacy layout with real report pages: Page 1, Page 2, Demo; 5 matrices, 1 line chart, 1 table. Mostly a model test. About 10,000 orders. Extract with 7-Zip or py7zr."
+  - id: contoso-100k-delta
+    source: https://github.com/sql-bi/Contoso-Data-Generator-V2-Data
+    ref: ready-to-use-data
+    path: "delta-100k.7z"
+    url: https://github.com/sql-bi/Contoso-Data-Generator-V2-Data/releases/download/ready-to-use-data/delta-100k.7z
+    file: contoso-100k-delta.7z
+    size: 9992552
+    sha256: 0d7e8c7cd615c6d905c63f07ac4dcbd4e5e4b7a53402632bc45b5d9ba14226ef
+    license: "MIT (testset/licenses/contoso-data-generator-v2-data.txt)"
+    report_format: none
+    pages: null
+    visuals: null
+    model: false
+    notes: "Delta tables for Unity Catalog: currencyexchange, customer, date, orderrows, orders, product, sales, store. No 10k Delta or Parquet build exists; this is the smallest, at about 100,000 orders, so row counts do not match contoso-10k-pbix (same schema). csv-10k.7z is the only 10k flat format. parquet-100k.7z is the Parquet alternative."
