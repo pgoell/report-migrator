@@ -1,0 +1,30 @@
+# Whole reports only. Rules: README, Split.
+split_version: 2
+dev:
+  - contoso-10k-pbix
+  - pbi-revenue-opportunities
+  - pbi-adventureworks-sales
+  - pbi-employee-hiring-history
+  - pbi-corporate-spend
+  - pbi-adventure-works-dw-2020
+  - fabric-ontology-sales-report
+validate:
+  - pbip-demo
+  - obvience-retail-analysis
+  - obvience-it-spend-analysis
+  - obvience-opportunity-analysis
+  - fabric-customer-profitability
+  - fabric-customer-profitability-auto
+  - pbi-competitive-marketing-analysis
+  - pbi-supply-chain
+test:
+  - fabric-plan-northwind-fmcg
+  - fabric-food-sales
+  - pbi-human-resources
+  - obvience-procurement-analysis
+  - obvience-sales-and-marketing
+  - obvience-supplier-quality
+  - pbi-store-sales
+  - pbi-regional-sales
+  - pbi-artificial-intelligence
+  - pbi-sales-and-returns
